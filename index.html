@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kevin • hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #FFF9E6 0%, #FFE5B4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* DECORATIVE ELEMENTS */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .circle-1 {
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .circle-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -50px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 235, 120, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        /* MAIN CARD */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 30px 60px rgba(255, 215, 0, 0.25),
+                0 0 0 1px rgba(255, 215, 0, 0.3),
+                inset 0 2px 4px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease;
+            animation: cardAppear 1s ease;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* PROFILE SECTION */
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #FFD700, #FFB347);
+            border-radius: 30% 70% 40% 60% / 40% 30% 70% 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: morph 8s infinite ease-in-out;
+            box-shadow: 
+                0 20px 30px rgba(255, 215, 0, 0.4),
+                0 0 0 5px rgba(255, 255, 255, 0.8);
+            padding: 15px;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 40% 60% / 40% 30% 70% 60%; }
+            33% { border-radius: 60% 40% 70% 30% / 30% 60% 40% 70%; }
+            66% { border-radius: 40% 60% 30% 70% / 60% 40% 50% 50%; }
+        }
+
+        /* MINECRAFT LOGO ELEGAN */
+        .minecraft-logo {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grass-block {
+            width: 80px;
+            height: 80px;
+            background: #7CFC00;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 
+                0 10px 0 #4C8B2B,
+                0 15px 20px rgba(0,0,0,0.2);
+            transform: rotate(45deg);
+            animation: blockFloat 3s infinite ease-in-out;
+        }
+
+        @keyframes blockFloat {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-10px); }
+        }
+
+        .grass-block::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.2) 0px,
+                rgba(255,255,255,0.2) 4px,
+                #6B8E23 4px,
+                #6B8E23 8px
+            );
+            border-radius: 15px;
+        }
+
+        .grass-block::after {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: rgba(255,215,0,0.2);
+            border-radius: 25px;
+            z-index: -1;
+            filter: blur(10px);
+        }
+
+        .dirt-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #8B4513 4px, transparent 4px),
+                        radial-gradient(circle at 70% 70%, #8B4513 4px, transparent 4px),
+                        radial-gradient(circle at 50% 50%, #CD853F 6px, transparent 6px);
+            opacity: 0.3;
+            border-radius: inherit;
+        }
+
+        .avatar-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: inherit;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            animation: spin 12s infinite linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #B8860B 0%, #FFD700 50%, #FFA500 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.2);
+        }
+
+        .profile .tagline {
+            font-size: 18px;
+            font-weight: 500;
+            color: #8B7355;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .profile .tagline i {
+            color: #FFD700;
+            font-size: 20px;
+        }
+
+        /* BUTTONS */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            background: white;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 100px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: #FFD700;
+            box-shadow: 0 20px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFF9E6, #FFE5B4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #B8860B;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+        }
+
+        .btn:hover .btn-icon {
+            background: linear-gradient(135deg, #FFD700, #FFB347);
+            color: white;
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .btn-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .btn-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4A3B20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-subtitle {
+            font-size: 13px;
+            color: #8B7355;
+            font-weight: 500;
+        }
+
+        .btn-arrow {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #B8860B;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover .btn-arrow {
+            background: #FFD700;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* WHATSAPP BUTTON SPECIAL */
+        .btn-wa .btn-icon {
+            color: #25D366;
+        }
+
+        .btn-wa:hover {
+            background: #DCF8C6;
+        }
+
+        .btn-wa .btn-title i {
+            color: #25D366;
+        }
+
+        /* TELEGRAM BUTTON SPECIAL */
+        .btn-tg .btn-icon {
+            color: #0088cc;
+        }
+
+        .btn-tg:hover {
+            background: #E8F4FD;
+        }
+
+        .btn-tg .btn-title i {
+            color: #0088cc;
+        }
+
+        /* DONATE BUTTON SPECIAL */
+        .btn-donate .btn-icon {
+            color: #FF6B6B;
+        }
+
+        .btn-donate:hover {
+            background: #FFE8E8;
+        }
+
+        .btn-donate .btn-title i {
+            color: #FF6B6B;
+        }
+
+        /* FEATURED SECTION */
+        .featured {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin-top: 30px;
+        }
+
+        .featured-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #B8860B;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .featured-items {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .featured-item {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            font-size: 14px;
+            font-weight: 500;
+            color: #4A3B20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .featured-item i {
+            color: #FFD700;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #8B7355;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #B8860B;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .footer-links a:hover {
+            background: #FFD700;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-copyright {
+            opacity: 0.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 500px) {
+            .card {
+                padding: 35px 25px;
+                border-radius: 35px;
+            }
+
+            .profile h1 {
+                font-size: 40px;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+                padding: 10px;
+            }
+
+            .grass-block {
+                width: 60px;
+                height: 60px;
+            }
+
+            .btn {
+                padding: 15px 20px;
+            }
+
+            .btn-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .btn-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- DECORATIVE BACKGROUND -->
+    <div class="bg-decoration">
+        <div class="circle-1"></div>
+        <div class="circle-2"></div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="card">
+        <!-- PROFILE SECTION -->
+        <div class="profile">
+            <div class="avatar">
+                <div class="minecraft-logo">
+                    <div class="grass-block">
+                        <div class="dirt-pattern"></div>
+                    </div>
+                </div>
+                <div class="avatar-decoration"></div>
+            </div>
+            <h1>kevin</h1>
+            <div class="tagline">
+                <i class="fas fa-cube"></i>
+                <span>minecraft mod creator</span>
+                <i class="fas fa-cube"></i>
+            </div>
+        </div>
+
+        <!-- BUTTONS MENU -->
+        <div class="buttons">
+            <!-- WhatsApp Channel Button -->
+            <a href="https://whatsapp.com/channel/0029VbB10A6FcovzxZ0Lc92r" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                <div class="btn-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="btn-content">
+                    <span class="btn-title">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Channel
+                    </span>
+                    <span class="btn-subtitle">@kevinwa • update mods & info</span>
+                </div>
+                <div class="btn-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Telegram Channel Button -->
+            <a href="https://t.me/KevinAddonTexturepack" target="_blank" rel="noopener noreferrer" class="btn btn-tg">
+                <div class="btn-icon">
+                    <i class="fab fa-telegram-plane"></i>
+                </div>
+                <div class="btn-content">
+                    <span class="btn-title">
+                        <i class="fab fa-telegram"></i> Telegram Channel
+                    </span>
+                    <span class="btn-subtitle">@KevinAddonTexturepack • texture packs & addons</span>
+                </div>
+                <div class="btn-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+
+            <!-- Donate Button -->
+            <a href="https://sociabuzz.com/kevinke/tribe" target="_blank" rel="noopener noreferrer" class="btn btn-donate">
+                <div class="btn-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="btn-content">
+                    <span class="btn-title">
+                        <i class="fas fa-coffee"></i> Support / Donate
+                    </span>
+                    <span class="btn-subtitle">help me create more mods • thanks!</span>
+                </div>
+                <div class="btn-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- FEATURED SECTION -->
+        <div class="featured">
+            <div class="featured-title">
+                <i class="fas fa-star"></i>
+                <span>featured updates</span>
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="featured-items">
+                <span class="featured-item"><i class="fas fa-paint-brush"></i> new texture pack</span>
+                <span class="featured-item"><i class="fas fa-gamepad"></i> addon v2.0</span>
+                <span class="featured-item"><i class="fas fa-cube"></i> minecraft mod beta</span>
+                <span class="featured-item"><i class="fas fa-gem"></i> premium release</span>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-links">
+                <a href="https://whatsapp.com/channel/0029VbB10A6FcovzxZ0Lc92r" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/KevinAddonTexturepack" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://sociabuzz.com/kevinke/tribe" target="_blank"><i class="fas fa-heart"></i></a>
+            </div>
+            <div class="footer-copyright">
+                © 2026 kevin • minecraft mods & addons
+            </div>
+        </div>
+    </div>
+</body>
+</html>
